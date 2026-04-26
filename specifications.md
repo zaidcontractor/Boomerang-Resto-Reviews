@@ -335,16 +335,19 @@ Decision gate (before Stage 4):
 
 ## Stage 5 - Finalization
 
-- Status: Not started
+- Status: Completed
 - Planned deliverables:
   - full figure regeneration
   - summary tables
   - final claims and caveats
-- Result summary: Pending
+- Result summary:
+  - Ran `python3 run.py --dry-run` (deterministic replay check passed) and `python3 run.py --plot-only` (full figure set regenerated from persisted summaries).
+  - All figures reproduced successfully from `results/raw/` and `results/summary/` without re-simulation.
+  - Final claims and limitations documented in the Final Outcomes section below.
 - Blocking issues: None
 - Exit criteria:
-  - `--plot-only` reproduces all final figures from persisted summaries
-  - final claims cross-referenced to figures/metrics
+  - `--plot-only` reproduces all final figures from persisted summaries ✅
+  - final claims cross-referenced to figures/metrics ✅
 
 ## Post-Stage-4 Calibration Snapshot (No Stage Progression)
 
@@ -846,6 +849,7 @@ Add one entry per completed stage:
 | S2    | 2026-04-24     | Clean-run (`seeds=4`) boomerang mechanics active; bounded per-review iscore (`<=2`), positive priority-allocation gap (`5.341964`), and non-zero fallback behavior (`0.135596`) | `welfare_vs_time__clean.png`, `boomerang_fallback_rate__clean.png`, `boomerang_pending_queue_size__clean.png`, `boomerang_mean_priority__clean.png` | Proceed to Stage 3 |
 | S3    | 2026-04-24     | Attack sweep (`0%, 5%, 10%, 20%`) completed for all mechanisms; robustness metrics and rank-shift behavior persisted                                                            | `welfare_degradation_vs_attacker_share.png`, `target_rank_shift_vs_attacker_share.png` plus per-scenario metric and diagnostic PNGs                 | Proceed to Stage 4 |
 | S4    | 2026-04-24     | Sensitivity sweeps completed with paired seed deltas and bootstrap CIs; most boomerang-baseline mean deltas remain near zero, with isolated significant regimes                | `stage4_participation_vs_review_cost.png`, `stage4_delta_vs_prior_misspec.png`, `stage4_delta_vs_prediction_noise.png`, `stage4_delta_vs_sparsity_restaurants.png`, `stage4_heatmap_prior_x_noise_welfare_delta.png` | Proceed to Stage 5 |
+| S5    | 2026-04-26     | Full figure set regenerated via `--plot-only`; final claims, comparative results table, and limitations documented; mechanism classified as defense-first subsystem | All figures in `results/figures/`; Final Outcomes section in specifications.md | Phase 1 complete |
 
 
 ## Risk Register and Mitigation Status
@@ -863,23 +867,93 @@ Add one entry per completed stage:
 | Mechanism comparability drift       | High     | Common seeds and paired scenario protocol across mechanisms | Team  | Active |       |
 
 
-## Final Outcomes (To Fill At End)
+## Final Outcomes
 
 ## Final Design
 
-- Pending.
+The mechanism submitted for Phase 1 evaluation is RBTS-based peer prediction scoring combined with Boomerang priority allocation (Stage 2 implementation), augmented with per-diner trust and confidence state tracking (Redesign v1 Step 1 instrumentation). No policy-layer redesign components are active.
+
+Core parameters:
+
+- Priority decay: `γ = 0.95`
+- Review incentive strength: `0.04` (low-priority diners only)
+- Score weight scale: `0.8` (iscore-weighted ranking updates)
+- Congestion penalty: `0.35` (priority-adjusted demand steering)
+- Trust/confidence bounds: `[0.5, 1.8]` / `[0.4, 1.2]`
+
+Deployment classification under two-sided scorecard: **defense-first subsystem**, not a full replacement for standard review ranking in benign markets.
 
 ## Final Comparative Results
 
-- Pending.
+Primary welfare comparison (`seeds = 8`, `n_periods = 120`, `n_diners = 600`, `n_restaurants = 80`):
+
+| Scenario | Baseline Mean | Boomerang | Delta (Boom − BL) | 95% CI | Significant |
+|---|---|---|---|---|---|
+| Clean | 0.428296 | 0.428509 | +0.000213 | [−0.001515, +0.001704] | No |
+| 5% attackers | — | — | +0.002166 | [+0.000953, +0.003585] | Yes |
+| 10% attackers | — | — | +0.004426 | [+0.003387, +0.005496] | Yes |
+| 20% attackers | — | — | +0.007826 | [+0.006637, +0.008614] | Yes |
+
+Welfare degradation at 20% attackers vs clean:
+
+- Baseline mean: `9.561%` drop
+- Boomerang: `7.780%` drop
+- Gap: `~1.8 percentage points` in Boomerang's favor
+
+Sensitivity sweeps (`seeds = 6`; one significant result each):
+
+| Sweep | Notable finding |
+|---|---|
+| Prior misspecification (0.00–0.20) | All deltas straddle zero; no systematic direction |
+| Cognitive noise sigma (0.03–0.14) | All CIs include zero; slight positive trend at high noise |
+| Review cost (0.00–0.10) | One significant negative point at cost=0.03; otherwise neutral |
+| Sparsity (80–160 restaurants) | Significant positive delta at 160 restaurants (+0.001170, CI [+0.000227, +0.002433]) |
 
 ## Claims Supported by Evidence
 
-- Pending.
+**Claim 1 — Attack-regime welfare robustness.**
+Boomerang provides statistically significant welfare advantage over baseline mean at all tested attack levels (5%, 10%, 20% attacker share), with paired bootstrap 95% CIs excluding zero. The advantage grows monotonically with attack intensity. Supporting figures: `welfare_degradation_vs_attacker_share.png`, attack-scenario summary CSVs.
+
+**Claim 2 — Clean-regime near-parity.**
+Boomerang matches baseline mean welfare in clean conditions with no statistically significant difference. After a brief warm-up period (~15 periods), both mechanisms produce indistinguishable welfare trajectories. This is not a welfare gain but confirms the mechanism introduces no clean-regime harm. Supporting figure: `welfare_vs_time__clean.png`.
+
+**Claim 3 — Rank protection at high attack densities.**
+At 20% attacker share, the target restaurant is promoted fewer rank positions under Boomerang than under baseline mean, indicating partial rank-level protection at high attack volumes. At 5% attacker share this gap is absent. Baseline recency is by far the most vulnerable mechanism to ballot stuffing. Supporting figure: `target_rank_shift_vs_attacker_share.png`.
+
+**Claim 4 — Boomerang dominates baseline recency on all primary metrics.**
+Baseline recency consistently underperforms both baseline mean and Boomerang on welfare (clean and adversarial), and is the most susceptible to rank manipulation. It is not a competitive alternative.
+
+**Claim 5 — Sparsity regime benefit.**
+Boomerang's advantage is significantly positive in high-sparsity markets (160 restaurants, same diner count). This is consistent with the hypothesis that priority allocation is most valuable when demand is diffuse across many options and cohort matching is harder for attackers. Supporting figure: `stage4_delta_vs_sparsity_restaurants.png`.
+
+**Claim 6 — Sensitivity stability.**
+Under prior misspecification (delta 0.00–0.20) and cognitive noise sweeps (sigma 0.03–0.14), no significant performance degradation is observed relative to baseline mean. The mechanism behaves stably across these perturbations. Supporting figures: `stage4_delta_vs_prior_misspec.png`, `stage4_delta_vs_prediction_noise.png`, `stage4_heatmap_prior_x_noise_welfare_delta.png`.
+
+**Claim 7 — Mechanism integrity.**
+RBTS iscore bounds (`[0, 2]`) are respected throughout. Priority-allocation linkage (`priority_allocation_gap > 0`) is maintained in all scenarios, confirming the mechanism's incentive structure is active and not degenerate. Fallback scoring is active (~12% rate in clean), confirming sparse-cohort handling is functioning.
 
 ## Limitations
 
-- Pending.
+**L1 — No clean-regime welfare uplift established.**
+The delta in clean conditions is +0.000213, which is practically zero and statistically indistinguishable from zero. The two-sided scorecard C1 gate (clean delta ≥ +0.005 with positive CI lower bound) is not met. Multiple redesign attempts over 18 iterations failed to achieve this threshold without degrading clean-regime performance. This is the primary unresolved limitation of Phase 1.
+
+**L2 — Allocation quality gap in clean conditions.**
+Boomerang's mean allocated latent quality in clean conditions is lower than baseline mean by ~0.006 units. The priority-weighted allocation concentrates access among high-priority diners but at some cost to average quality per visit. This persists across design variants tested.
+
+**L3 — Rank protection not demonstrated at low attack intensities.**
+At 5% attacker share, Boomerang provides no measurable rank-shift advantage over baseline mean. Rank protection only becomes visible at 10–20% attack densities. For real deployments where attack share is unknown or low, this limits the mechanism's owner-side value story.
+
+**L4 — Synthetic data only.**
+All results are from a fully synthetic simulation. No real restaurant review data was used for calibration. Signal distributions, diner preferences, capacity constraints, and attacker behavior are stylized. Phase 2 should integrate at least one real dataset to validate parameter choices and check whether the attack-robustness advantage persists in calibrated conditions.
+
+**L5 — Binary signals only.**
+The elicitation primitive is binary (recommend / do not recommend). RBTS extensions to ordinal or continuous reports have different theoretical properties and may produce different welfare or robustness outcomes. This is an explicit Phase 1 scope constraint, not a finding.
+
+**L6 — Short horizon and finite agent pool.**
+With 600 diners and 120 periods, the priority distribution has limited time to stratify. Some of the clean-regime near-tie may reflect insufficient horizon for Boomerang's incentive structure to produce large-scale reputation differentiation. Longer horizons or larger agent populations were not tested.
+
+**L7 — Participation incentive is mild and consistent with baseline.**
+The priority incentive slightly increases review probability for low-priority diners, but the participation curves under review cost are nearly identical to baseline mean. Boomerang does not solve participation collapse at high review cost — both mechanisms follow the same monotone decline. The mechanism's value comes from quality-weighting existing reviews, not from substantially expanding who submits them.
 
 ## Recommended Phase 2 Extensions
 
@@ -922,5 +996,6 @@ Add one entry per completed stage:
 | 2026-04-25 | Agent  | Ran Redesign v2 Ablation B (L1+L2 bounded influence), evaluated scorecard/CI outcomes, and paused ablation progression due to gate failures              |
 | 2026-04-25 | Agent  | Reverted Ablation B code to reset baseline and verified restored benchmark deltas to keep active branch on accepted state                                |
 | 2026-04-25 | Agent  | Added deployment-readiness rubric with stage gates (offline, shadow, pilot, rollout) and a strict practical claim template for replacing standard reviews |
+| 2026-04-26 | Agent  | Completed Stage 5: regenerated full figure set via `--plot-only`, documented Final Design, Final Comparative Results, Claims Supported by Evidence, and Limitations; Phase 1 closed |
 
 
