@@ -1,0 +1,2 @@
+mechanism,scenario,n_records,mean_utility,participation_rate,allocation_quality,fallback_rate,allocated_fraction,review_count,pending_queue_size,mean_priority,max_iscore,min_iscore,priority_allocation_gap,attacker_share,target_rank
+boomerang,stage4_sparsity_r80,720.0,0.415296,0.453269,0.573915,0.136808,0.782852,271.961111,0.573611,11.181793,1.999899,0.040614,5.319634,0.0,2.675

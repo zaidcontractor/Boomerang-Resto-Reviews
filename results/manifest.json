@@ -1,0 +1,50 @@
+{
+  "attack_shares_arg": "0.00,0.05,0.10,0.20",
+  "config_hash": "4dcf049d173060e0",
+  "created_at_utc": "2026-04-25T21:40:46.427495+00:00",
+  "mechanisms": [
+    "baseline_mean",
+    "baseline_recency",
+    "boomerang"
+  ],
+  "raw_files": [
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_00__baseline_mean__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_00__baseline_recency__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_00__boomerang__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_05__baseline_mean__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_05__baseline_recency__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_05__boomerang__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_10__baseline_mean__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_10__baseline_recency__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_10__boomerang__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_20__baseline_mean__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_20__baseline_recency__raw.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/raw/attacks_share_20__boomerang__raw.csv"
+  ],
+  "scenario": "attacks",
+  "seed_count": 8,
+  "seed_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "summary_files": [
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_00__baseline_mean__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_00__baseline_recency__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_00__boomerang__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_05__baseline_mean__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_05__baseline_recency__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_05__boomerang__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_10__baseline_mean__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_10__baseline_recency__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_10__boomerang__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_20__baseline_mean__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_20__baseline_recency__summary.csv",
+    "/Users/zaidcontractor/Desktop/UVA/Academics/Spring_2026/Algorithmic_Economics/Final_Project/results/summary/attacks_share_20__boomerang__summary.csv"
+  ]
+}
